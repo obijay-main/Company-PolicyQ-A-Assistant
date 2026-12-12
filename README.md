@@ -178,7 +178,7 @@ results.csv          evaluation output
 Full run of `scripts/eval.py` over HTTP against the running service. Generation used
 **`qwen2.5:3b-instruct`** on CPU (the machine-local `.env` override; the repo default is
 the larger `qwen2.5:7b-instruct`), embeddings `all-MiniLM-L6-v2`, `TOP_K=6`,
-`REFUSAL_THRESHOLD=0.35`. All 15 rows are in [`results.csv`](file:///Users/mac/P_Project2/results.csv).
+`REFUSAL_THRESHOLD=0.35`. All 15 rows are in [`results.csv`](results.csv).
 
 | Outcome | Count |
 |---------|-------|

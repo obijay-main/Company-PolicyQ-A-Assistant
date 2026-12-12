@@ -22,7 +22,7 @@ No cloud keys, no UI, no DB, no Docker. Target = *assessment-exact*.
 
 Workspace `/Users/mac/P_Project2` currently contains only inputs:
 
-- [`policies copy/`](file:///Users/mac/P_Project2/policies%20copy) — 10 markdown policies
+- `policies copy/` — 10 markdown policies
   (`01_annual_leave_policy.md` … `10_working_hours_and_overtime_policy.md`). Each file:
   a `>` disclaimer line, an `# H1` title, a bold metadata line
   (`**Kestrel Nova Ltd · Policy HR-01 · Version 3.2 …**`), then `## N. Heading` sections.
