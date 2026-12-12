@@ -1,0 +1,12 @@
+# NOTE (Intel macOS / x86_64): PyTorch 2.2.2 is the last release that ships
+# macOS x86_64 wheels, and it only supports Python <= 3.11 — so on an Intel Mac
+# we run Python 3.9-3.11 with torch pinned. On Apple Silicon or Linux these pins
+# can be relaxed to the latest versions.
+numpy==1.26.4
+torch==2.2.2
+sentence-transformers==2.7.0
+fastapi
+uvicorn
+ollama
+python-dotenv
+requests
