@@ -19,8 +19,20 @@ def _get_client():
     if _client is None:
         import ollama
 
-        _client = ollama.Client(host=config.OLLAMA_HOST)
+        # Bound every Ollama call so a stuck generation can never exceed the
+        # contract's per-request budget (the timeout is enforced by httpx).
+        _client = ollama.Client(host=config.OLLAMA_HOST, timeout=config.REQUEST_TIMEOUT_S)
     return _client
+
+
+def _timeout_error(exc: Exception) -> Optional[LLMError]:
+    """Map a client-side timeout to an explicit, actionable LLMError (else None)."""
+    if "timeout" in type(exc).__name__.lower() or "timed out" in str(exc).lower():
+        return LLMError(
+            f"Ollama generation exceeded the {config.REQUEST_TIMEOUT_S:g}s budget "
+            f"for model '{config.OLLAMA_MODEL}'."
+        )
+    return None
 
 
 def _field(obj, name):
@@ -67,6 +79,9 @@ def warmup() -> None:
             options={"temperature": 0, "num_predict": 4},
         )
     except Exception as exc:
+        timed_out = _timeout_error(exc)
+        if timed_out is not None:
+            raise timed_out
         raise LLMError(f"Ollama warm-up failed for model '{config.OLLAMA_MODEL}': {exc}")
 
 
@@ -99,6 +114,9 @@ def chat_json(system: str, user: str) -> Dict:
             options={"temperature": 0},
         )
     except Exception as exc:
+        timed_out = _timeout_error(exc)
+        if timed_out is not None:
+            raise timed_out
         raise LLMError(f"Ollama chat request failed: {exc}")
 
     content = _field(_field(response, "message"), "content")

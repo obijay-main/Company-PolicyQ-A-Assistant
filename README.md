@@ -81,7 +81,7 @@ All settings are environment variables (defaults in `app/config.py`, documented 
 | `TOP_K` | `6` | Number of sections retrieved per question. |
 | `REFUSAL_THRESHOLD` | `0.35` | Cosine gate below which we refuse without calling the LLM. |
 | `DOCS_DIR` | `policies` | Folder of policy markdown files. |
-| `REQUEST_TIMEOUT_S` | `55` | Per-request budget (contract: < 60 s). |
+| `REQUEST_TIMEOUT_S` | `55` | Hard per-request budget, enforced on the Ollama call (contract: < 60 s). |
 
 ---
 
@@ -120,7 +120,8 @@ paraphrases.
    don't support an answer (or produces no usable citation), we refuse.
 
 A failed request is never turned into a fake refusal: LLM/parse errors surface as HTTP 500
-with `{"error": ...}`.
+with `{"error": ...}`. Every Ollama call is bounded by `REQUEST_TIMEOUT_S` (55 s), so a
+stalled generation returns a 500 instead of hanging past the contract's 60 s limit.
 
 ---
 
